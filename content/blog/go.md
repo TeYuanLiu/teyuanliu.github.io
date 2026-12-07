@@ -1,7 +1,7 @@
 +++
 title = "Go"
 date = 2025-11-30
-updated = 2026-11-21
+updated = 2026-12-07
 +++
 
 Go is a statically typed, compiled programming language. It has fast compilation and concurrency support via goroutines and channels. It uses a garbage collector to manage the heap memory.
@@ -1438,6 +1438,12 @@ x := <-ch       // Receive an element from channel ch and use it to create x.
 close(ch)       // A sender closes the ch channel.
 z, ok := <-ch   // A receiver checks if the ch channel is closed via the ok variable.
 ```
+
+##### Channel operation tldr
+
+-   Sending to a closed channel panics.
+-   Receiving from a closed channel returns the zero value.
+-   Sending or receiving from a nil channel blocks forever.
 
 #### Channel buffer
 
