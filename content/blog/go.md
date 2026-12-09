@@ -1,7 +1,7 @@
 +++
 title = "Go"
 date = 2025-11-30
-updated = 2026-12-07
+updated = 2026-12-08
 +++
 
 Go is a statically typed, compiled programming language. It has fast compilation and concurrency support via goroutines and channels. It uses a garbage collector to manage the heap memory.
@@ -114,6 +114,13 @@ go.mod
 ```config
 module <MODULE_PATH>
 go <VERSION>
+```
+
+### Module path
+
+```bash
+go list -m all # List the module path of all modules in the repository.
+go list -f '{{.Dir}}' <PACKAGE_PATH> # List the resolved package file path.
 ```
 
 ## Workspace
