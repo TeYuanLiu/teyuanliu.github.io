@@ -1805,7 +1805,7 @@ func main() {
 
 ### Downloading remote modules
 
-In each Go file, we use the `import` keyword to import packages from both local module and remote modules. If two different modules have packages with the same name, we have to use alias for at least one of the package to avoid conflicting import.
+In each Go file, we use the `import` keyword to import packages from both local module and remote modules. If two different modules have packages with the same name, we have to use alias to avoid import conflicts.
 
 ```go
 import (
@@ -1814,9 +1814,11 @@ import (
 )
 ```
 
--   Use `go get <ORGANIZATION>/<REPOSITORY>/<MODULE>/<PACKAGE>` to add or update packages inside a project and update the `go.mod`.
--   Use `go mod tidy` at the module root directory to add missing packages and remove unneeded ones in `go.mod` and `go.sum`.
--   Use `go install <ORGANIZATION>/<REPOSITORY>/<MODULE>/<PACKAGE>@<VERSION>` to compile and install global CLI tools.
+-   Use `go mod tidy` at the module root directory to download missing modules and also remove unneeded ones in `go.mod` and `go.sum`.
+-   Use `go get <ORGANIZATION>/<REPOSITORY>` to download a module and also update the `go.mod`.
+    -   Use `go get <ORGANIZATION>/<REPOSITORY>@<VERSION>` to update a module to a specific version.
+    -   A major version bump is treated as a distinct module.
+-   Use `go install <ORGANIZATION>/<REPOSITORY>@<VERSION>` to compile and install a specific version CLI tool globally.
 -   Use `go env GOCACHE` to locate the artifact compilation cache and use `go clean -cache` to clear it.
 -   Use `go env GOMODCACHE` to locate the downloaded module source code cache and use `go clean -modcache` to clear it.
 -   Use `go clean -testcache` to clear the test output cache.
