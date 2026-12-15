@@ -1,7 +1,7 @@
 +++
 title = "Raft"
 date = 2026-10-18
-updated = 2026-12-13
+updated = 2026-12-15
 +++
 
 Raft is a consensus algorithm that ensures data consistency among a cluster of nodes. It counts on a leader-follower protocol to enforce the nodes to agree on a single, ordered sequence of data manipulation commands, known as the Write-Ahead Log (WAL). If all nodes have the same WAL, we know that they have the same state of data.
@@ -186,11 +186,6 @@ The cluster becomes leaderless and waits for a node to start its leader election
     -   Each shard is handled by an independent Raft cluster.
     -   Requests are routed to the correct shard based on key range or directory.
 
-## Operation customization
-
--   Remove lastApplied.
--   Remove matchIndex[] and nextIndex[].
--   Initialize log index and term to -1.
--   Initialize commit log index to -1.
-
 ## References
+
+-   [Raft](https://raft.github.io/)

@@ -1,7 +1,7 @@
 +++
 title = "Go"
 date = 2025-11-30
-updated = 2026-12-08
+updated = 2026-12-15
 +++
 
 Go is a statically typed, compiled programming language. It has fast compilation and concurrency support via goroutines and channels. It uses a garbage collector to manage the heap memory.
@@ -67,7 +67,8 @@ A package has the below 2 attributes.
             -   `main`
                 -   The compiler demands the entrypoint file to declare package `main` even though it is often placed at somewhere like the project root, `cmd/server/`, or `cmd/cli/`, rather than a `main/` directory.
             -   `*_test`
-                -   We put Go files for external testing alongside application code. To ensure the tests only interact with public APIs, we declare the external test package as `package <PACKAGE>_test` even though it lives inside the `<PACKAGE>/` directory.
+                -   We put Go files for external testing alongside application code.
+                -   If we want to ensure the tests only interact with public APIs, we declare the external test package as `package <PACKAGE>_test` instead of `<PACKAGE>` even though it lives inside the `<PACKAGE>/` directory.
         -   Below is another example.
             ```bash
             <REPOSITORY>/
@@ -101,7 +102,7 @@ A package has the below 2 attributes.
 
 ## Module
 
-A module is a collection of packages. It is like a project or repository. A module contains all packages inside its root directory (the directory that has the `go.mod`), including those in the subdirectories, except any subdirectory that contains another `go.mod`, which therefore defines another module.
+A module is a collection of packages. It is like a project or repository. A module contains all packages inside its root directory (the directory that has the `go.mod`), including those in the subdirectories, except any subdirectory that contains another `go.mod`, which therefore defines another module. In general, one project has one `go.mod` and thus has one Go module.
 
 ### Module initialization
 
@@ -125,7 +126,7 @@ go list -f '{{.Dir}}' <PACKAGE_PATH> # List the resolved package file path.
 
 ## Workspace
 
-A workspace is a local configuration layer that intercepts remote imports and redirects them to specific local directories such that local changes can be recognized. This is very useful when we have multiple Go modules inside the same repository as it eliminates the need for a temporary `replace` statement inside the `go.mod` file of a dependent module during local development.
+A workspace is a local configuration layer that intercepts remote imports and redirects them to specific local directories such that local changes can be recognized. This is very useful during local development when we need to work across multiple local projects as it eliminates the need for a temporary `replace` statement inside the `go.mod` file of a dependent module. Note that each project has one `go.mod` and thus has one Go module.
 
 ### Workspace initialization
 
