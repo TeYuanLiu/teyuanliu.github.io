@@ -1,7 +1,7 @@
 +++
 title = "Database"
 date = 2025-05-01
-updated = 2026-11-25
+updated = 2026-12-15
 +++
 
 ## Relational database
@@ -86,5 +86,14 @@ There are different types of sharding:
     -   Use a lookup table to map the ID of a table row to its shard number based on directory.
 
 A shard manager takes care of the lifecycle management of shards. It can dynamically creates, splits, and merges shards on-the-fly based on traffic forecasting to handle various loads.
+
+## Business analytics
+
+-   HDFS storage
+-   Impala HDFS query
+-   Hive data management and HiveQL query
+-   Spark batch processing
+-   Oozie job orchestration
+-   YARN resource management
 
 ## References

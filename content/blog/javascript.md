@@ -1,7 +1,7 @@
 +++
 title = "JavaScript"
 date = 2026-01-31
-updated = 2026-05-17
+updated = 2026-12-15
 +++
 
 JavaScript was created as a browser-only language to integrate with HTML/CSS, but nowadays it is used on various devices.
@@ -33,6 +33,21 @@ We use camelCase for JSON field names because of its consistency with JavaScript
 ## Memory management
 
 ## Dependency management
+
+## Response time optimization
+
+-   Code pruning
+    -   Optimize the code bundle by removing dead code that will never get executed.
+-   Code splitting
+    -   Split the bundle into multiple smaller bundles for efficient loading.
+-   Dynamic code imports
+    -   Load  bundles dynamically based on the user action to optimize the initial loading time.
+-   Compression
+    -   Compress files and minimize data size before transmission to reduce network load.
+-   Priority-based loading
+    -   Prioritize essential contents that are visible above the fold for a better user experience.
+-   Pre-fetching
+    -   Proactively fetch and cache resources that are likely to be needed soon.
 
 ## References
 

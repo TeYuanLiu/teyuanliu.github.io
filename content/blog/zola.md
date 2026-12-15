@@ -1,7 +1,7 @@
 +++
 title = "Zola"
 date = 2025-04-13
-updated = 2026-04-26
+updated = 2026-12-15
 +++
 
 Zola is a static site generator (SSG) written in [Rust](https://www.rust-lang.org/) and uses the [Tera](https://keats.github.io/tera/) template engine. Zola uses [pulldown-cmark](https://github.com/raphlinus/pulldown-cmark#pulldown-cmark) to parse content written in [CommonMark](https://commonmark.org/) specification of [Markdown](https://www.markdownguide.org/). Zola prioritizes ease of use, super fast build, simple templating, and is suitable for minimalistic and fast dev blog.
@@ -289,7 +289,7 @@ Zola can build a search index from the sections and pages content to be used by 
 
 ### Sass
 
-[Sass](@/blog/web-application.md#sass) is a popular CSS preprocessor that adds special features like variables and nested rules to facilitate the maintenance of large sets of CSS rules.
+[Sass](@/blog/html-and-css.md#sass) is a popular CSS preprocessor that adds special features like variables and nested rules to facilitate the maintenance of large sets of CSS rules.
 
 ## Template
 

@@ -1,0 +1,38 @@
++++
+title = "Queue and notification"
+date = 2025-12-15
+updated = 2026-12-15
++++
+
+## Queue
+
+A message queue handles one-to-one message consumption.
+
+### Workflow
+
+-   Message reception
+    1.  Receive a message from an upstream service.
+    1.  Append the message to the end of the queue.
+-   Message-to-consumer matching
+    1.  A consumer pulls the message at the start of the queue and that message's visibility timer starts the countdown.
+    1.  If the consumer finishes and calls `DeleteMessage` before the visibility timeout, the message is deleted from the queue permanently and the below operations are skipped.
+        -   The consumer can call `ChangeMessageVisibility` to shorten or extend the visibility timeout for an in-flight message.
+    1.  Otherwise, the message becomes visible again for another or the same consumer to pull. Here are some failure handling methods.
+        1.  Pair with a Dead Letter Queue (DLQ) so messages that keep timing out are moved aside instead of retrying forever.
+        1.  Configure the queue retry setting.
+        1.  Increase the message storage time.
+
+### Deduplication
+
+A message can be consumed many times, we need to pair the idempotent key mechanism with the message queue.
+
+1.  A consumer pulls a message.
+1.  The consumer queries the result cache with the message idempotent key.
+1.  If the corresponding result exists, call `DeleteMessage` to finish.
+1.  Otherwise, process the message and then call `DeleteMessage` to finish.
+
+## Notification
+
+A message notification service handles one-to-many message consumption.
+
+## References

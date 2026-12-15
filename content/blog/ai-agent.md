@@ -1,7 +1,7 @@
 +++
 title = "AI agent"
 date = 2026-06-29
-updated = 2026-11-15
+updated = 2026-12-15
 +++
 
 AI agents are good at repetitive tasks that have huge amount of documentation and data. These tasks usually have a converged solution pattern and can be handled by an AI agent.
@@ -20,7 +20,13 @@ flowchart TB
     verify-tests -- success --> complete
 {% end %}
 
-## Claude
+## GitHub Copilot
+
+GitHub Copilot is an editor-first assistant emphasizes on fast inline autocomplete and GitHub workflow integration.
+
+## Claude Code
+
+Claude Code is an agent-first tool that executes agentic loop to complete given tasks and has two kind of interfaces: Command Line Interface (CLI) and Visual Studio Code (VS Code) extension.
 
 ### Agent setting
 
