@@ -2039,6 +2039,23 @@ We can now implement the `client/client.go` and `server/server.go` with the prot
 
 We can run `go test -race -v ./...` to instruct Go to detect data race during test runtime. Under the hood, the Go compiler injects ThreadSanitizer (TSan) function calls before every memory access operation and synchronization event like mutex locking or channel operations, and analyzes memory access events to detect potential data race. It only checks actual runtime memory accesses and cannot catch a buggy control flow that is never executed during the test runtime. Therefore, this check has zero false positives but can have false negatives.
 
+#### ThreadSanitizer internals
+
+Here are the steps of how TSan detects data race during the test runtime.
+
+1.  For every 8-byte word of application memory, create a 8-byte shadow word for each access event.
+    -   Logical timestamp
+    -   Goroutine ID
+    -   Access type like read or write
+    -   Memory address offset within the 8-byte word
+    -   Memory access size
+1.  Instruct each goroutine to create and manage its own vector clock. A vector clock is an array of logical timestamps. When goroutine 1 first accesses a variable and then passes the access permission to goroutine 2 via mutex or channel, goroutine 2 merges goroutine 1's vector clock into its own to record the happens-before relationship.
+1.  On every memory access, TSan compares the new access against the previous accesses through shadow word comparison, and flags a data race if the below 4 conditions are all met.
+    -   Same memory address
+    -   Different goroutines
+    -   At least one write access type
+    -   No happens-before relationship found in the goroutines' vector clocks.
+
 ## Memory management
 
 -   Invalid memory address or nil pointer dereference
