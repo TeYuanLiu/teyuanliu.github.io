@@ -1,7 +1,7 @@
 +++
 title = "Go"
 date = 2025-11-30
-updated = 2026-12-16
+updated = 2026-12-17
 +++
 
 Go is a statically typed, compiled programming language. It has fast compilation and concurrency support via goroutines and channels. It uses a garbage collector to manage the heap memory.
@@ -877,14 +877,6 @@ func main() {
 
 Switch without condition is the same as `switch true` and is a clean way to write long if-then-else chains.
 
-### Defer
-
-A `defer` statement evaluates its function arguments immediately but postpones the function execution until the `defer` statement's surrounding function returns.
-
-Deferred function calls are pushed onto a stack and follows the Last-In-First-Out (LIFO) execution order.
-
-We should avoid calling deferred function inside a for loop because all deferred function calls will stack on each other and accumulate resource usage. Instead, we should move the loop body which includes the deferred function call into its own function and call this function inside the for loop.
-
 ## Function
 
 ### Function declaration
@@ -1012,6 +1004,14 @@ func main() {
     }
 }
 ```
+
+### Defer
+
+A `defer` statement evaluates its function arguments immediately but postpones the function execution until the `defer` statement's surrounding function returns.
+
+Deferred function calls are pushed onto a stack and follows the Last-In-First-Out (LIFO) execution order.
+
+We should avoid calling deferred function inside a for loop because all deferred function calls will stack on each other and accumulate resource usage. Instead, we should move the loop body which includes the deferred function call into its own function and call this function inside the for loop. We can either declare the function outside. Or we can declare the function inside the for loop, which is referred as Immediately Invoked Function Expression (IIFE) and probably also closure if it captures and uses variables declared outside.
 
 ### Method
 
@@ -2035,6 +2035,10 @@ We can now implement the `client/client.go` and `server/server.go` with the prot
 -   `testing` with interface-based mocking
 -   `stretchr/testify` for call tracking and more readable test assertions
 
+### Data race test
+
+We can run `go test -race -v ./...` to instruct Go to detect data race during test runtime. Under the hood, the Go compiler injects ThreadSanitizer (TSan) function calls before every memory access operation and synchronization event like mutex locking or channel operations, and analyzes memory access events to detect potential data race. It only checks actual runtime memory accesses and cannot catch a buggy control flow that is never executed during the test runtime. Therefore, this check has zero false positives but can have false negatives.
+
 ## Memory management
 
 -   Invalid memory address or nil pointer dereference
@@ -2281,8 +2285,8 @@ See more in the [Kubernetes post](@/blog/kubernetes.md#container-resource-reques
 -   [Server shutdown context and request timeout context](#context)
 -   Goroutine panic recover
 -   Jittered exponential backoff retry
--   Set server and client timeout.
--   Set request security headers.
+-   Server and client timeout.
+-   Request security headers.
 
 ### Asynchronous processing
 
