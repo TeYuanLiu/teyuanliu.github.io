@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>teyuanliu.github.io</title>
+  <!-- CSS -->
+  <!-- https://fontawesome.com/v6/icons/ -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Icon -->
+  <link rel="shortcut icon" href="/background.jpg" type="image/x-icon">
+</head>
+
+  <body>
+    <div class="body">
+      <div class="header-image"></div>
+
+      <div class="navigation">
+  <a href="https://teyuanliu.github.io/">Te-Yuan Liu</a>
+  <div class="links">
+    <i class="fa-solid fa-xmark collapse-button"></i>
+    <a href="https://teyuanliu.github.io/">Home</a>
+    <a href="https://teyuanliu.github.io/blog/">Blog</a>
+  </div>
+  <i class="fa-solid fa-bars expand-button"></i>
+</div>
+<div class="overlay"></div>
+      
+<div class="header-text">
+  <div class="header-title">
+    Cache
+  </div>
+  <div class="header-metadata">
+    
+      
+        Dec 15, 2026 · 342 words · 2 mins read
+      
+    
+  </div>
+</div>
+<div class="content">
+
+  
+    <ul>
+      
+        <li>
+          <a href="https://teyuanliu.github.io/blog/cache/#cache-type">Cache type </a>
+          
+        </li>
+      
+        <li>
+          <a href="https://teyuanliu.github.io/blog/cache/#key-space-partitioning">Key space partitioning </a>
+          
+            <ul>
+              
+                <li>
+                  <a href="https://teyuanliu.github.io/blog/cache/#range-partitioning">Range partitioning</a>
+                  
+                </li>
+              
+                <li>
+                  <a href="https://teyuanliu.github.io/blog/cache/#consistent-hashing">Consistent hashing</a>
+                  
+                </li>
+              
+                <li>
+                  <a href="https://teyuanliu.github.io/blog/cache/#consistent-hashing-with-virtual-nodes">Consistent hashing with virtual nodes</a>
+                  
+                </li>
+              
+            </ul>
+          
+        </li>
+      
+        <li>
+          <a href="https://teyuanliu.github.io/blog/cache/#references">References </a>
+          
+        </li>
+      
+    </ul>
+  
+
+  <p>A cache is used to save request-response pairs to handle repetitive requests quickly without making expensive API or database call over and over again.</p>
+<h2 id="cache-type"><a class="zola-anchor" href="#cache-type" aria-label="Anchor link for: cache-type">Cache type</a></h2>
+<ul>
+<li>First In First Out (FIFO)</li>
+<li>Least Recently Used (LRU)</li>
+<li>Least Frequently Used (LFU)</li>
+</ul>
+<h2 id="key-space-partitioning"><a class="zola-anchor" href="#key-space-partitioning" aria-label="Anchor link for: key-space-partitioning">Key space partitioning</a></h2>
+<h3 id="range-partitioning"><a class="zola-anchor" href="#range-partitioning" aria-label="Anchor link for: range-partitioning">Range partitioning</a></h3>
+<ol>
+<li>Split the key space into fixed fractions. Each node is given a fraction which has fixed boundaries.</li>
+<li>Adding a new node requires transferring a large contiguous block of keys from one neighbor, creating a bottleneck.</li>
+</ol>
+<h3 id="consistent-hashing"><a class="zola-anchor" href="#consistent-hashing" aria-label="Anchor link for: consistent-hashing">Consistent hashing</a></h3>
+<ol>
+<li>Spread the nodes randomly across the hash ring. Each node is given the fraction that starts from the previous node position (exclusive open end) and ends at the node position (inclusive closed end).</li>
+<li>Given a hash ring from 0 to 10 and two nodes, node-1 and node-2, we assign node-1 to 4 and node-2 to 8, so node-1 gets 60% of the ring (8-10 and 0-4) and node-2 gets 40% of the ring (4-8).
+<ul>
+<li>node-1 at 4</li>
+<li>node-2 at 8</li>
+</ul>
+</li>
+<li>Adding a new node node-3 faces the same challenge as the range partitioning.
+<ul>
+<li>node-3 at 2 (taking data from node-1 only)</li>
+<li>node-1 at 4</li>
+<li>node-2 at 8</li>
+</ul>
+</li>
+</ol>
+<h3 id="consistent-hashing-with-virtual-nodes"><a class="zola-anchor" href="#consistent-hashing-with-virtual-nodes" aria-label="Anchor link for: consistent-hashing-with-virtual-nodes">Consistent hashing with virtual nodes</a></h3>
+<ol>
+<li>Instead of spreading the nodes once, we first give each node a fixed number of virtual nodes (VNodes) and spread the virtual nodes in an interleaved manner.</li>
+<li>Assume we give each node 2 VNodes, then we place the VNodes like below.
+<ul>
+<li>node-1-1 at 4</li>
+<li>node-2-1 at 6</li>
+<li>node-1-2 at 8</li>
+<li>node-2-2 at 10</li>
+</ul>
+</li>
+<li>Adding a new node node-3 pulls small amount of data from both node-1 (node-1-1) and node-2 (node-2-2) in parallel instead of choking a single node.
+<ul>
+<li>node-3-1 at 2</li>
+<li>node-1-1 at 4</li>
+<li>node-2-1 at 6</li>
+<li>node-1-2 at 8</li>
+<li>node-3-2 at 9</li>
+<li>node-2-2 at 10</li>
+</ul>
+</li>
+</ol>
+<h2 id="references"><a class="zola-anchor" href="#references" aria-label="Anchor link for: references">References</a></h2>
+
+  
+    <a href="https:&#x2F;&#x2F;teyuanliu.github.io&#x2F;blog&#x2F;c&#x2F;" class="button float-left">&larr;Previous</a>
+  
+  
+    <a href="https:&#x2F;&#x2F;teyuanliu.github.io&#x2F;blog&#x2F;code-directory-structure&#x2F;" class="button float-right">Next&rarr;</a>
+  
+</div>
+
+      <div class="footer">
+  <div class="footer-links">
+      <a href="mailto:teyuanliu@gmail.com">
+        <span class="fa-stack fa-lg">
+          <i class="fa fa-circle fa-stack-2x"></i>
+          <i class="fa fa-envelope fa-stack-1x fa-inverse"></i>
+        </span>
+      </a>
+      <a href="https:&#x2F;&#x2F;www.linkedin.com&#x2F;in&#x2F;teyuanliu">
+        <span class="fa-stack fa-lg">
+          <i class="fa fa-circle fa-stack-2x"></i>
+          <i class="fa-brands fa-linkedin fa-stack-1x fa-inverse"></i>
+        </span>
+      </a>
+      <a href="https:&#x2F;&#x2F;github.com&#x2F;TeYuanLiu">
+        <span class="fa-stack fa-lg">
+          <i class="fa fa-circle fa-stack-2x"></i>
+          <i class="fa-brands fa-github fa-stack-1x fa-inverse"></i>
+        </span>
+      </a>
+  </div>
+  <div class="footer-copyright">Copyright © Te-Yuan Liu </div>
+</div>
+    </div>
+    <script defer="defer" src="/mermaid.js"></script>
+    <script defer="defer" src="/script.js"></script>
+  </body>
+</html>
