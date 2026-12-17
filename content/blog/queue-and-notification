@@ -4,7 +4,7 @@ date = 2025-12-15
 updated = 2026-12-15
 +++
 
-## Queue
+## Message queue
 
 A message queue handles one-to-one message consumption.
 
@@ -31,8 +31,12 @@ A message can be consumed many times, we need to pair the idempotent key mechani
 1.  If the corresponding result exists, call `DeleteMessage` to finish.
 1.  Otherwise, process the message and then call `DeleteMessage` to finish.
 
-## Notification
+## Message notification
 
 A message notification service handles one-to-many message consumption.
+
+## Message broker
+
+A message broker like Kafka can be set up to support either the message queue mode or the message notification mode.
 
 ## References
